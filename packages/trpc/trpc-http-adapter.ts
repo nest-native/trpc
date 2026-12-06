@@ -53,9 +53,9 @@ export class TrpcHttpAdapter implements OnModuleInit {
             };
             return fetchRequestHandler(handlerOpts);
           })
-          .then((fetchResponse: Response) => {
-            this.sendFetchResponse(req, res, fetchResponse);
-          })
+          .then((fetchResponse: Response) =>
+            this.sendFetchResponse(req, res, fetchResponse),
+          )
           .catch((error: unknown) => {
             this.logger.error('Unhandled tRPC adapter error', error as any);
             res.statusCode = 500;
@@ -86,7 +86,17 @@ export class TrpcHttpAdapter implements OnModuleInit {
     }
   }
 
-  private sendFetchResponse(req: any, res: any, fetchResponse: Response) {
+  /**
+   * Copy a Fetch `Response` onto the framework response. The returned promise
+   * settles once a non-streaming body has been read and sent; it rejects when
+   * reading that body fails, so the handler's catch answers with a 500 instead
+   * of leaving the response open behind an unhandled rejection.
+   */
+  private async sendFetchResponse(
+    req: any,
+    res: any,
+    fetchResponse: Response,
+  ): Promise<void> {
     res.statusCode = fetchResponse.status;
     fetchResponse.headers.forEach((value: string, key: string) => {
       this.setHeader(res, key, value);
@@ -98,9 +108,7 @@ export class TrpcHttpAdapter implements OnModuleInit {
       return;
     }
 
-    void fetchResponse.text().then((textBody: string) => {
-      this.sendBody(res, textBody);
-    });
+    this.sendBody(res, await fetchResponse.text());
   }
 
   private async createFetchRequest(req: any): Promise<Request> {

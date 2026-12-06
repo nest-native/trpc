@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **A failed response-body read now ends the request with a 500.** The HTTP
+  adapter read a non-streaming tRPC response's body with a promise nothing
+  handled, so if that read failed the request got an unhandled rejection and
+  the response was never ended, leaving the client waiting until it timed out.
+  The read now settles inside the handler's chain, and its failure takes the
+  same path as any other adapter error: logged, then answered with a 500 and a
+  JSON-RPC `-32603` error body.
+
+- **Docs: the module option tables list `isGlobal` and `extraProviders`.** The
+  `forRoot()` table gains `isGlobal`, and the `forRootAsync()` table gains
+  `isGlobal` and `extraProviders`, with a note that `isGlobal` is read from the
+  async options, not from the object the factory returns.
+
 - **Dependency advisories, published package unchanged.** The `qs` overrides in
   the dev tree and in `website/` move to `^6.16.1`, both now resolving 6.17.1;
   `website/` also takes `joi` 17.13.9 and `follow-redirects` 1.16.2. Still
