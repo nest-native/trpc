@@ -350,6 +350,39 @@ describe('TrpcHttpAdapter (unit – response fallbacks)', () => {
     adapter.onModuleInit();
   });
 
+  it('should answer with a 500 when reading the response body fails', done => {
+    const adapter = createAdapter() as any;
+    const readError = new Error('body read failed');
+    const textStub = sinon
+      .stub(Response.prototype, 'text')
+      .rejects(readError);
+    const logError = sinon.stub();
+    adapter.logger = { error: logError, log: sinon.stub() };
+
+    httpAdapter.httpAdapter.getInstance = () => ({
+      use: (_path: string, handler: any) => {
+        const res: Record<string, any> = {
+          setHeader: sinon.spy(),
+          send: (payload: string) => {
+            try {
+              expect(textStub.calledOnce).to.equal(true);
+              expect(res.statusCode).to.equal(500);
+              expect(JSON.parse(payload).error.code).to.equal(-32603);
+              expect(logError.calledOnce).to.equal(true);
+              expect(logError.firstCall.args[1]).to.equal(readError);
+              done();
+            } catch (error) {
+              done(error);
+            }
+          },
+        };
+        handler(makeGetRequest(), res);
+      },
+    });
+
+    adapter.onModuleInit();
+  });
+
   it('should stream chunks via res.raw.write and finish with res.raw.end fallback', async () => {
     const adapter = createAdapter() as any;
     const rawWrite = sinon.spy();

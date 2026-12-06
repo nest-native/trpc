@@ -33,6 +33,7 @@ export class AppModule {}
 | `errorFormatter` | `TRPCErrorFormatter` | Custom error shape, forwarded to `initTRPC.create({ errorFormatter })` |
 | `responseMeta` | `ResponseMetaFn` | Per-response HTTP status/headers hook (e.g. `Cache-Control`), forwarded to the tRPC request handler |
 | `onError` | `HTTPErrorHandler` | Centralized error logging/reporting hook, forwarded to the tRPC request handler |
+| `isGlobal` | `boolean` | Register the module globally, so every module can inject `TrpcRouter` without importing it. Defaults to `false` |
 
 ## With Schema Generation
 

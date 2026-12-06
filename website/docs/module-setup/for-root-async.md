@@ -43,6 +43,12 @@ export class AppModule {}
 | `useFactory` | `(...args) => TrpcModuleOptions` | Factory function receiving injected providers |
 | `inject` | `any[]` | Tokens to inject into the factory |
 | `imports` | `any[]` | Modules to import for provider resolution |
+| `extraProviders` | `any[]` | Additional providers registered in the module, injectable into the factory through `inject` |
+| `isGlobal` | `boolean` | Register the module globally, so every module can inject `TrpcRouter` without importing it. Defaults to `false` |
+
+`isGlobal` is read from these async options when the module is defined, before
+the factory runs, so an `isGlobal` in the object the factory returns has no
+effect.
 
 ## With Middleware
 
