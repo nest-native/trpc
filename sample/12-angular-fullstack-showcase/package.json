@@ -32,7 +32,7 @@
     "@nestjs/platform-express": "11.2.7",
     "@trpc/client": "^11.18.0",
     "@trpc/server": "^11.16.0",
-    "@nest-native/trpc": "0.7.0",
+    "@nest-native/trpc": "0.7.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "tslib": "2.9.1",

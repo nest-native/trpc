@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.7.1
+
 - **A failed response-body read now ends the request with a 500.** The HTTP
   adapter read a non-streaming tRPC response's body with a promise nothing
   handled, so if that read failed the request got an unhandled rejection and
