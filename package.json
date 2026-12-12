@@ -57,7 +57,7 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "@nestjs/testing": "11.2.7",
     "@stryker-mutator/core": "^10.1.1",
     "@types/chai": "5.2.3",
