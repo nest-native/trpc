@@ -66,9 +66,9 @@
     }
   },
   "devDependencies": {
-    "@nestjs/common": "^12.7.2",
-    "@nestjs/core": "^12.7.2",
-    "@trpc/client": "^11.37.1",
+    "@nestjs/common": "^12.7.4",
+    "@nestjs/core": "^12.7.4",
+    "@trpc/client": "^11.37.2",
     "@trpc/server": "^11.16.0",
     "rxjs": "^7.8.1",
     "typescript": "6.0.3"
