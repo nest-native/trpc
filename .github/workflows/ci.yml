@@ -254,15 +254,16 @@ jobs:
     name: NestJS ${{ matrix.nest.label }} compatibility (Node 22)
     runs-on: ubuntu-latest
     # The published peer range is @nestjs/common and @nestjs/core ^11 || ^12.
-    # The devDependencies and the lockfile every other job installs stay on
-    # the 11.x in the middle of that range, so this matrix is what makes its
-    # two ENDS tested claims: each leg installs one end on top of the lockfile
+    # The devDependencies and
+    # the lockfile every other job installs are on 12.x, so this matrix is what
+    # keeps the older end of the range a tested claim: each leg installs one
+    # older 11.x on top of the lockfile
     # with --no-save and runs the suite and every sample against it.
     #
     # Two things keep a leg honest, because npm makes it easy to run a suite
     # against a tree that is not the one you asked for:
     # - --workspaces --include-workspace-root: the samples pin @nestjs/* to an
-    #   exact 11.x, and a root-only install leaves them a nested 11 while the
+    #   exact version, and a root-only install leaves them a nested 12 while the
     #   root moves.
     # - scripts/check-nestjs-resolution.mjs proves the version from inside
     #   every workspace (exactly, at the floor), fails on nested copies, and
@@ -270,14 +271,14 @@ jobs:
     #   suite will run on. That final-tree check is the gate; the install log
     #   is printed for diagnosis only. npm prints `ERESOLVE overriding peer
     #   dependency` and exits 0 both for a real override — the previous 12
-    #   leg carried one: sample 09's @nestjs/config@^4 peers ^10 || ^11, npm
+    # leg carried one: sample 09's @nestjs/config@^4 peers ^10 || ^11, npm
     #   overrode it, and the run was green — and for transitional states that
     #   end coherent (replacing @nestjs/* under a package whose peers admit
     #   both majors prints dozens in the sibling repos), so grepping for it
     #   was tried and dropped.
     # Node is not a dimension here on purpose: 22 floats to a current 22.x,
-    # which is what require(esm) on the 12 end needs (>=22.12), and the build
-    # job already covers 24.
+    # which is what require(esm) needs in the jobs on 12 (>=22.12), and the
+    # build job already covers 24.
     strategy:
       fail-fast: false
       matrix:
@@ -295,10 +296,9 @@ jobs:
           # not change for it.
           # config: sample 09's own range, which peers ^10 || ^11.
           - { label: '11 floor', spec: '11.0.0', fastify: '11.0.2', config: '^4.0.4' }
-          # ^12.0.0 floats, so a new 12.x patch is tested on the next run.
-          # config: @nestjs/config has its own version line; 12.0.0 is the
-          # first that peers ^11 || ^12.
-          - { label: '12', spec: '^12.0.0', fastify: '^12.0.0', config: '^12.0.0' }
+          # The newest 11.x: most NestJS applications still run this line, and
+          # it floats, so a new 11.x patch is tested on the next run.
+          - { label: '11 latest', spec: '^11.0.0', fastify: '^11.0.2', config: '^4.0.4' }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

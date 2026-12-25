@@ -13,6 +13,12 @@ updates:
       prefix: "chore(deps)"
       prefix-development: "chore(deps-dev)"
       include: "scope"
+    ignore:
+      # The tests load TypeScript through ts-node, which needs the compiler API
+      # that TypeScript 7 replaced (7.1 ships a different one). Drop this once
+      # the test runner supports 7. The docs site has its own entry and is on 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-tooling-minor-patch:
         dependency-type: "development"
