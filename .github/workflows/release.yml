@@ -1,5 +1,11 @@
 name: Release
 
+# Publishes on a `vX.Y.Z` tag with npm trusted publishing (OIDC), so the
+# workflow uses no npm token: `id-token: write` lets the npm CLI mint a
+# short-lived credential and attach provenance. The package needs a Trusted
+# Publisher on npmjs.com that names this repository (`nest-native/trpc`) and this
+# workflow (`release.yml`), with `npm publish` allowed. A new one expires unless
+# a release uses it within 2 days, so register it right before the first tag.
 on:
   push:
     tags:
@@ -19,14 +25,27 @@ jobs:
         with:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
+      # The npm bundled with Node 22 predates trusted publishing.
+      - name: Ensure an OIDC-capable npm
+        run: npm install -g npm@latest
       - name: Install dependencies
         run: npm ci
       - name: Build package
         run: npm run build --workspace @nest-native/trpc
-      - name: Publish to npm (with provenance)
-        run: npm publish --workspace @nest-native/trpc --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Skips a version that is already on the registry, so a rerun still reaches
+      # the steps after it.
+      - name: Publish to npm (OIDC + provenance)
+        run: |
+          VERSION="$(node -p "require('./packages/trpc/package.json').version")"
+          if [ "v${VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match the package version ${VERSION}"
+            exit 1
+          fi
+          if npm view "@nest-native/trpc@${VERSION}" version > /dev/null 2>&1; then
+            echo "@nest-native/trpc@${VERSION} is already on the registry, skipping."
+          else
+            npm publish --workspace @nest-native/trpc --provenance --access public
+          fi
 
   # A tag that reached the registry gets a GitHub Release too, so the
   # Releases page never lags behind what users can install.
