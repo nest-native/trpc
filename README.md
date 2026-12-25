@@ -53,7 +53,7 @@ The documentation site is the canonical source of truth for usage guides and sup
 | Zod | `4.x`, optional peer |
 | Adapters | Express, Fastify |
 
-Both ends of the NestJS range are tested, not assumed. The default suite and samples run on the lockfile's 11.x; the `nestjs-compat` CI matrix installs each end on top of it — `11.0.0` pinned exactly (with `@nestjs/platform-fastify@11.0.2`, the first fastify release whose peers admit 11), and `^12` — proves every workspace resolves exactly that and that every `@nestjs/*` peer range in the tree is satisfied (`scripts/check-nestjs-resolution.mjs`), then runs the suite and every sample against it.
+Both ends of the NestJS range are tested, not assumed. The default suite and samples run on the lockfile's 12.x; the `nestjs-compat` CI matrix installs NestJS 11 on top of it — `11.0.0` pinned exactly (with `@nestjs/platform-fastify@11.0.2`, the first fastify release whose peers admit 11), and the newest `^11` — proves every workspace resolves exactly that and that every `@nestjs/*` peer range in the tree is satisfied (`scripts/check-nestjs-resolution.mjs`), then runs the suite and every sample against it.
 
 NestJS 12 is ESM-only. A CommonJS app loads it through Node's `require(esm)`, which is unflagged on Node `>=22.12` — within this package's `>=22` line, but Node 22.0–22.11 cannot load NestJS 12, so run it on a current Node 22 or 24.
 
