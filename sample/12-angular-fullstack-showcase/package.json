@@ -43,7 +43,7 @@
     "@angular/build": "22.3.2",
     "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.4",
-    "@nestjs/cli": "12.0.15",
+    "@nestjs/cli": "12.1.0",
     "@types/node": "26.6.12",
     "rimraf": "6.1.6",
     "ts-node": "10.9.2",
