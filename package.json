@@ -117,7 +117,7 @@
     "@angular/build": {
       "vite": "^8.3.3"
     },
-    "glob": "^14.0.6",
-    "minimatch": "^11.0.10"
+    "glob": "^15.0.9",
+    "minimatch": "^11.0.31"
   }
 }
